@@ -48,7 +48,7 @@ cmake_options=(
 )
 
 # Release information shown in the DFTB+ output header
-echo -n "release ${PKG_VERSION} (conda build ${mpi} ${PKG_BUILDNUM})" > RELEASE
+echo -n "release ${PKG_VERSION} (conda build ${MPI_PREFIX} ${PKG_BUILDNUM})" > RELEASE
 
 mkdir -p _build
 pushd _build

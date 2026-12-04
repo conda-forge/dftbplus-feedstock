@@ -25,6 +25,9 @@ build:
   run_exports:
     - {{ name }} * {{ mpi_prefix }}_*  # [ mpi != "nompi" ]
 
+  script_env:
+    - MPI_PREFIX={{ mpi_prefix }}
+
 requirements:
   build:
     - {{ stdlib("c") }}    # [osx]
