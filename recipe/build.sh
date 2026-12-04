@@ -47,6 +47,9 @@ cmake_options=(
    "-DWITH_CHIMES=ON"
 )
 
+# Release information shown in the DFTB+ output header
+echo -n "release ${PKG_VERSION} (conda build ${MPI_PREFIX} ${PKG_BUILDNUM})" > RELEASE
+
 mkdir -p _build
 pushd _build
 
@@ -96,4 +99,10 @@ pushd _build
 for ctest_regexp in ${ctest_regexps[@]}; do
   ctest -R "${ctest_regexp}"
 done
+popd
+
+# Show header for one case to check whether release number is created properly
+pushd _build
+ctest -R 'non-scc/GaAs_2$'
+head -20 test/app/dftb+/non-scc/GaAs_2/output
 popd
